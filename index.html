@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 16 - Tipos de Energía | Colegio Escolaris</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        escolaris: {
+                            orange: '#db6015',
+                            yellow: '#f7be00',
+                            blue: '#244b5a',
+                            red: '#993921',
+                            lightblue: '#f0f8ff',
+                            white: '#ffffff',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f0f8ff; /* Azul claro Escolaris */
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* Previene scroll en el iframe */
+            user-select: none; /* Mejora la experiencia en tablets */
+        }
+        
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .slide {
+            width: 85%;
+            height: 85%;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(36, 75, 90, 0.15);
+            display: none;
+            flex-direction: column;
+            padding: 2rem;
+            position: relative;
+            animation: fadeIn 0.4s ease-out;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Botones de navegación (Flechas) */
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background: #db6015; /* Naranja Escolaris */
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(219, 96, 21, 0.3);
+            transition: all 0.2s;
+            z-index: 50;
+            border: none;
+            outline: none;
+        }
+
+        .nav-btn:hover {
+            background: #244b5a; /* Azul oscuro Escolaris */
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .nav-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        #prevBtn { left: 2%; }
+        #nextBtn { right: 2%; }
+
+        .btn-option {
+            transition: all 0.2s;
+        }
+        .btn-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(247, 190, 0, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(247, 190, 0, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(247, 190, 0, 0); }
+        }
+
+        /* Ocultar barra de desplazamiento en los slides */
+        .slide::-webkit-scrollbar {
+            width: 8px;
+        }
+        .slide::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .slide::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body class="text-escolaris-blue font-sans antialiased">
+
+    <!-- Navegación Lateral -->
+    <button id="prevBtn" class="nav-btn" onclick="changeSlide(-1)" aria-label="Anterior">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button id="nextBtn" class="nav-btn" onclick="changeSlide(1)" aria-label="Siguiente">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+
+    <div class="slide-container">
+
+        <!-- 1️⃣ Portada -->
+        <div id="slide-1" class="slide active justify-center items-center text-center bg-gradient-to-br from-white to-escolaris-lightblue border-b-8 border-escolaris-orange">
+            <div class="mb-4">
+                <span class="bg-escolaris-blue text-white px-4 py-1 rounded-full text-sm font-bold tracking-wide">Colegio Escolaris • Campus Virtual</span>
+            </div>
+            <div class="text-6xl mb-4">⚡🔋💡</div>
+            <h2 class="text-xl text-escolaris-red font-bold mb-1 uppercase tracking-widest">Ciencias Naturales • 6° Primaria</h2>
+            <h3 class="text-lg text-gray-500 mb-6">Lección 16</h3>
+            <h1 class="text-5xl md:text-6xl font-extrabold text-escolaris-blue mb-6 leading-tight">Los Tipos de <span class="text-escolaris-orange">Energía</span></h1>
+            <p class="text-xl text-gray-600 max-w-lg mx-auto bg-escolaris-yellow/20 p-4 rounded-xl border border-escolaris-yellow border-dashed">
+                ¡Hola explorador! Hoy descubriremos la fuerza invisible que hace que todo en nuestro universo funcione. ¿Estás listo?
+            </p>
+        </div>
+
+        <!-- 2️⃣ Objetivos de aprendizaje -->
+        <div id="slide-2" class="slide">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="text-4xl">🎯</span>
+                <h2 class="text-3xl font-bold text-escolaris-blue">Nuestra misión de hoy</h2>
+            </div>
+            <div class="flex-1 flex flex-col justify-center gap-6 max-w-2xl mx-auto w-full">
+                <div class="flex items-center gap-4 bg-escolaris-lightblue p-5 rounded-2xl border-l-8 border-escolaris-orange">
+                    <div class="bg-white p-3 rounded-full shadow-sm text-2xl">🧠</div>
+                    <p class="text-lg font-semibold">Comprender qué es la energía y por qué es fundamental.</p>
+                </div>
+                <div class="flex items-center gap-4 bg-escolaris-lightblue p-5 rounded-2xl border-l-8 border-escolaris-yellow">
+                    <div class="bg-white p-3 rounded-full shadow-sm text-2xl">🔍</div>
+                    <p class="text-lg font-semibold">Identificar y clasificar los diferentes tipos de energía.</p>
+                </div>
+                <div class="flex items-center gap-4 bg-escolaris-lightblue p-5 rounded-2xl border-l-8 border-escolaris-red">
+                    <div class="bg-white p-3 rounded-full shadow-sm text-2xl">🌍</div>
+                    <p class="text-lg font-semibold">Reconocer cómo usamos la energía en nuestra vida diaria.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3️⃣ Activación de conocimientos previos -->
+        <div id="slide-3" class="slide bg-escolaris-blue text-white">
+            <div class="text-center mb-8 mt-4">
+                <span class="text-5xl mb-4 block">🤔</span>
+                <h2 class="text-3xl font-bold text-escolaris-yellow">Antes de empezar...</h2>
+                <p class="text-xl mt-2">Pensemos un momento en estas situaciones cotidianas:</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 flex-1 items-center">
+                <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-sm border border-white/20 text-center">
+                    <div class="text-5xl mb-4">🚗</div>
+                    <p class="text-xl font-medium">¿Qué crees que necesita un automóvil para poder moverse por la ciudad?</p>
+                </div>
+                <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-sm border border-white/20 text-center">
+                    <div class="text-5xl mb-4">📱</div>
+                    <p class="text-xl font-medium">¿De dónde sale la luz y el sonido cuando enciendes tu tablet o celular?</p>
+                </div>
+            </div>
+            <p class="text-center mt-8 text-escolaris-lightblue italic">¡Exacto! Todo necesita ENERGÍA. Vamos a descubrir cómo funciona.</p>
+        </div>
+
+        <!-- 4️⃣ Palabras clave -->
+        <div id="slide-4" class="slide">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="text-4xl">🔑</span>
+                <h2 class="text-3xl font-bold text-escolaris-blue">Palabras Clave</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 flex-1">
+                <div class="bg-white shadow-lg rounded-2xl p-6 border-t-8 border-escolaris-orange flex flex-col items-center text-center">
+                    <div class="w-20 h-20 bg-escolaris-orange/10 rounded-full flex items-center justify-center text-4xl mb-4">⚡</div>
+                    <h3 class="text-2xl font-bold text-escolaris-orange mb-2">Energía</h3>
+                    <p class="text-gray-600">Es la capacidad que tienen los cuerpos para realizar un trabajo o producir un cambio en sí mismos o en otros cuerpos.</p>
+                </div>
+                <div class="bg-white shadow-lg rounded-2xl p-6 border-t-8 border-escolaris-yellow flex flex-col items-center text-center">
+                    <div class="w-20 h-20 bg-escolaris-yellow/20 rounded-full flex items-center justify-center text-4xl mb-4">🏃</div>
+                    <h3 class="text-2xl font-bold text-escolaris-yellow mb-2">Cinética</h3>
+                    <p class="text-gray-600">Es la energía del <strong>movimiento</strong>. Cualquier cosa que se mueva (el viento, un río, tú corriendo) tiene energía cinética.</p>
+                </div>
+                <div class="bg-white shadow-lg rounded-2xl p-6 border-t-8 border-escolaris-red flex flex-col items-center text-center">
+                    <div class="w-20 h-20 bg-escolaris-red/10 rounded-full flex items-center justify-center text-4xl mb-4">🔋</div>
+                    <h3 class="text-2xl font-bold text-escolaris-red mb-2">Potencial</h3>
+                    <p class="text-gray-600">Es la energía <strong>almacenada</strong> y lista para usarse, que depende de la posición o estado de un objeto (como una liga estirada).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5️⃣ Contenido principal -->
+        <div id="slide-5" class="slide">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="text-4xl">📖</span>
+                <h2 class="text-3xl font-bold text-escolaris-blue">Formas en las que se presenta la energía</h2>
+            </div>
+            <div class="bg-escolaris-lightblue/50 p-4 rounded-xl mb-6 text-center text-lg font-medium text-escolaris-blue">
+                La energía no se crea ni se destruye, ¡solo se transforma! Se nos presenta de varias maneras:
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 flex-1">
+                <div class="bg-white border-2 border-gray-100 rounded-xl p-4 text-center hover:border-escolaris-yellow transition-colors shadow-sm">
+                    <span class="text-4xl block mb-2">☀️</span>
+                    <h4 class="font-bold text-escolaris-blue mb-1">Luminosa</h4>
+                    <p class="text-sm text-gray-600">Energía que podemos ver, como la luz del Sol o de una bombilla.</p>
+                </div>
+                <div class="bg-white border-2 border-gray-100 rounded-xl p-4 text-center hover:border-escolaris-red transition-colors shadow-sm">
+                    <span class="text-4xl block mb-2">🔥</span>
+                    <h4 class="font-bold text-escolaris-blue mb-1">Térmica</h4>
+                    <p class="text-sm text-gray-600">Energía en forma de calor. ¡Como el fuego o una estufa!</p>
+                </div>
+                <div class="bg-white border-2 border-gray-100 rounded-xl p-4 text-center hover:border-escolaris-orange transition-colors shadow-sm">
+                    <span class="text-4xl block mb-2">🔌</span>
+                    <h4 class="font-bold text-escolaris-blue mb-1">Eléctrica</h4>
+                    <p class="text-sm text-gray-600">Generada por el movimiento de electrones. Enciende nuestros aparatos.</p>
+                </div>
+                <div class="bg-white border-2 border-gray-100 rounded-xl p-4 text-center hover:border-escolaris-blue transition-colors shadow-sm">
+                    <span class="text-4xl block mb-2">🔊</span>
+                    <h4 class="font-bold text-escolaris-blue mb-1">Sonora</h4>
+                    <p class="text-sm text-gray-600">Se produce por la vibración de los objetos y viaja por el aire.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6️⃣ Exploración visual -->
+        <div id="slide-6" class="slide bg-gray-50">
+            <div class="text-center mb-4">
+                <h2 class="text-3xl font-bold text-escolaris-blue flex items-center justify-center gap-2">
+                    <span class="text-3xl">🔎</span> Exploración Visual
+                </h2>
+                <p class="text-gray-600">Haz clic sobre los círculos parpadeantes para descubrir qué energía hay en esta escena.</p>
+            </div>
+            
+            <div class="flex-1 relative bg-white rounded-2xl border-4 border-escolaris-lightblue overflow-hidden flex items-center justify-center" style="background-image: radial-gradient(#e2e8f0 1px, transparent 1px); background-size: 20px 20px;">
+                <!-- Escena simulada con emojis grandes -->
+                <div class="absolute left-[10%] top-[30%] text-8xl">☀️</div>
+                <div class="absolute right-[20%] top-[20%] text-8xl">📻</div>
+                <div class="absolute left-[40%] bottom-[10%] text-8xl">🐕</div>
+                
+                <!-- Hotspots -->
+                <button onclick="showExploration('sun')" class="absolute left-[17%] top-[35%] w-8 h-8 bg-escolaris-yellow rounded-full pulse-animation z-10 border-2 border-white"></button>
+                <button onclick="showExploration('radio')" class="absolute right-[26%] top-[25%] w-8 h-8 bg-escolaris-blue rounded-full pulse-animation z-10 border-2 border-white"></button>
+                <button onclick="showExploration('dog')" class="absolute left-[45%] bottom-[15%] w-8 h-8 bg-escolaris-orange rounded-full pulse-animation z-10 border-2 border-white"></button>
+
+                <!-- Cuadro de información emergente -->
+                <div id="explore-info" class="absolute bottom-4 right-4 bg-white/95 backdrop-blur border-2 border-escolaris-blue p-4 rounded-xl shadow-xl max-w-sm hidden z-20">
+                    <h4 id="exp-title" class="font-bold text-xl mb-1 text-escolaris-orange">Título</h4>
+                    <p id="exp-text" class="text-gray-700">Texto descriptivo de la energía.</p>
+                    <button onclick="document.getElementById('explore-info').classList.add('hidden')" class="mt-3 text-sm bg-gray-200 px-3 py-1 rounded hover:bg-gray-300">Cerrar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7️⃣ Actividad de comprensión -->
+        <div id="slide-7" class="slide">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="text-4xl">✍️</span>
+                <h2 class="text-3xl font-bold text-escolaris-blue">¡Pon a prueba tu mente!</h2>
+            </div>
+            <div class="bg-escolaris-lightblue p-6 rounded-2xl flex-1 flex flex-col items-center justify-center text-center">
+                <h3 class="text-2xl font-bold mb-6 text-escolaris-blue">¿Qué tipo de energía produce principalmente el Sol?</h3>
+                
+                <div class="grid gap-4 w-full max-w-md" id="act1-options">
+                    <button onclick="checkAct1(false, this, '¡Piénsalo bien! El sonido no puede viajar en el espacio exterior.')" class="btn-option w-full bg-white border-2 border-gray-200 p-4 rounded-xl text-lg font-medium text-gray-700">
+                        A) Energía Sonora
+                    </button>
+                    <button onclick="checkAct1(true, this, '¡Excelente! El Sol nos proporciona luz y calor vitales para la Tierra.')" class="btn-option w-full bg-white border-2 border-gray-200 p-4 rounded-xl text-lg font-medium text-gray-700">
+                        B) Energía Luminosa y Térmica
+                    </button>
+                    <button onclick="checkAct1(false, this, '¡Cuidado! Esa es la energía del movimiento.')" class="btn-option w-full bg-white border-2 border-gray-200 p-4 rounded-xl text-lg font-medium text-gray-700">
+                        C) Energía Cinética
+                    </button>
+                </div>
+
+                <!-- Retroalimentación -->
+                <div id="act1-feedback" class="mt-6 hidden w-full max-w-md p-4 rounded-xl text-center">
+                    <p id="act1-msg" class="text-lg font-bold mb-3"></p>
+                    <button id="act1-retry" onclick="resetAct1()" class="hidden bg-escolaris-orange text-white px-6 py-2 rounded-full font-bold hover:bg-escolaris-red transition-colors mx-auto">
+                        Intentar nuevamente
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8️⃣ Juego educativo -->
+        <div id="slide-8" class="slide">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="text-4xl">🎮</span>
+                <h2 class="text-3xl font-bold text-escolaris-blue">Juego: ¡Clasificador Rápido!</h2>
+            </div>
+            <p class="text-center text-gray-600 mb-6">Toca el botón correcto que describe la energía de la imagen principal.</p>
+            
+            <div class="flex-1 flex flex-col items-center justify-center">
+                <div class="text-8xl mb-8 bg-gray-50 p-8 rounded-full border-4 border-escolaris-yellow shadow-inner" id="game-image">
+                    🔋
+                </div>
+                <h3 class="text-xl font-bold mb-6 text-escolaris-blue" id="game-item-name">Una pila o batería guardada</h3>
+
+                <div class="flex flex-wrap justify-center gap-4 w-full" id="game-options">
+                    <button onclick="checkGame('Cinética', this)" class="btn-option bg-escolaris-lightblue text-escolaris-blue border-2 border-escolaris-blue px-6 py-3 rounded-xl font-bold text-lg">Cinética</button>
+                    <button onclick="checkGame('Potencial', this)" class="btn-option bg-escolaris-lightblue text-escolaris-blue border-2 border-escolaris-blue px-6 py-3 rounded-xl font-bold text-lg">Potencial</button>
+                    <button onclick="checkGame('Térmica', this)" class="btn-option bg-escolaris-lightblue text-escolaris-blue border-2 border-escolaris-blue px-6 py-3 rounded-xl font-bold text-lg">Térmica</button>
+                </div>
+
+                <div id="game-feedback" class="mt-6 text-xl font-bold text-center h-12"></div>
+            </div>
+        </div>
+
+        <!-- 9️⃣ Aplicación práctica -->
+        <div id="slide-9" class="slide">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="text-4xl">🚵</span>
+                <h2 class="text-3xl font-bold text-escolaris-blue">Misión en la vida real</h2>
+            </div>
+            <div class="flex flex-col md:flex-row gap-6 flex-1">
+                <div class="md:w-1/2 bg-escolaris-yellow/20 p-6 rounded-2xl flex flex-col justify-center border-2 border-escolaris-yellow">
+                    <h3 class="text-2xl font-bold text-escolaris-red mb-4">El reto de la bicicleta</h3>
+                    <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                        Imagina que estás en la cima de una colina empinada en tu bicicleta, totalmente detenido preparándote para bajar. 
+                    </p>
+                    <p class="text-lg font-bold text-escolaris-blue">
+                        En ese momento exacto, antes de moverte, ¿qué tipo de energía tienes al máximo?
+                    </p>
+                </div>
+                <div class="md:w-1/2 flex flex-col justify-center gap-4" id="act3-options">
+                    <button onclick="checkAct3(false, this, 'Piensa en que aún no te estás moviendo. ¡Inténtalo de nuevo!')" class="btn-option bg-white border-2 border-escolaris-blue p-4 rounded-xl text-left font-medium text-gray-700">
+                        A) Energía Cinética
+                    </button>
+                    <button onclick="checkAct3(true, this, '¡Correcto! Tienes mucha Energía Potencial debido a la altura. Al bajar, se transformará en Energía Cinética.')" class="btn-option bg-white border-2 border-escolaris-blue p-4 rounded-xl text-left font-medium text-gray-700">
+                        B) Energía Potencial
+                    </button>
+                    
+                    <div id="act3-feedback" class="mt-4 hidden p-4 rounded-xl text-center">
+                        <p id="act3-msg" class="text-md font-bold mb-2"></p>
+                        <button id="act3-retry" onclick="resetAct3()" class="hidden text-sm bg-gray-200 px-4 py-2 rounded font-bold hover:bg-gray-300 mx-auto">Reintentar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🔟 Repaso final -->
+        <div id="slide-10" class="slide">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-4xl">📝</span>
+                <h2 class="text-3xl font-bold text-escolaris-blue">Repaso Rápido</h2>
+            </div>
+            <p class="text-gray-600 mb-6">Lee cada afirmación y decide si es Verdadera o Falsa.</p>
+            
+            <div class="flex-1 flex flex-col gap-4 overflow-y-auto pr-2">
+                <!-- Pregunta 1 -->
+                <div class="bg-gray-50 p-4 rounded-xl border-l-4 border-escolaris-orange">
+                    <p class="font-medium text-gray-800 mb-3">1. La energía se puede crear de la nada y se puede destruir completamente.</p>
+                    <div class="flex gap-2" id="vf1-btns">
+                        <button onclick="checkVF(1, false, this)" class="btn-option bg-white border border-gray-300 px-4 py-1 rounded text-escolaris-blue font-bold">Verdadero</button>
+                        <button onclick="checkVF(1, true, this)" class="btn-option bg-white border border-gray-300 px-4 py-1 rounded text-escolaris-blue font-bold">Falso</button>
+                    </div>
+                    <p id="vf1-msg" class="mt-2 text-sm font-bold hidden"></p>
+                </div>
+                
+                <!-- Pregunta 2 -->
+                <div class="bg-gray-50 p-4 rounded-xl border-l-4 border-escolaris-blue">
+                    <p class="font-medium text-gray-800 mb-3">2. La energía térmica es la que percibimos en forma de calor.</p>
+                    <div class="flex gap-2" id="vf2-btns">
+                        <button onclick="checkVF(2, true, this)" class="btn-option bg-white border border-gray-300 px-4 py-1 rounded text-escolaris-blue font-bold">Verdadero</button>
+                        <button onclick="checkVF(2, false, this)" class="btn-option bg-white border border-gray-300 px-4 py-1 rounded text-escolaris-blue font-bold">Falso</button>
+                    </div>
+                    <p id="vf2-msg" class="mt-2 text-sm font-bold hidden"></p>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="bg-gray-50 p-4 rounded-xl border-l-4 border-escolaris-yellow">
+                    <p class="font-medium text-gray-800 mb-3">3. Una persona corriendo no tiene ningún tipo de energía.</p>
+                    <div class="flex gap-2" id="vf3-btns">
+                        <button onclick="checkVF(3, false, this)" class="btn-option bg-white border border-gray-300 px-4 py-1 rounded text-escolaris-blue font-bold">Verdadero</button>
+                        <button onclick="checkVF(3, true, this)" class="btn-option bg-white border border-gray-300 px-4 py-1 rounded text-escolaris-blue font-bold">Falso</button>
+                    </div>
+                    <p id="vf3-msg" class="mt-2 text-sm font-bold hidden"></p>
+                </div>
+                
+                <button onclick="resetVF()" class="mt-2 text-sm text-gray-500 underline self-center">Reiniciar Repaso</button>
+            </div>
+        </div>
+
+        <!-- 1️⃣1️⃣ Metacognición -->
+        <div id="slide-11" class="slide bg-escolaris-blue text-white text-center justify-center">
+            <span class="text-6xl mb-6">💡</span>
+            <h2 class="text-4xl font-bold text-escolaris-yellow mb-8">Tiempo de Reflexionar</h2>
+            
+            <div class="bg-white/10 p-8 rounded-2xl backdrop-blur-sm border border-white/20 max-w-2xl mx-auto w-full">
+                <p class="text-2xl mb-6 font-medium">Pregúntate a ti mismo en silencio:</p>
+                <ul class="text-left text-xl space-y-4 inline-block mx-auto list-disc list-inside">
+                    <li>¿Qué fue lo más interesante que aprendí hoy?</li>
+                    <li>¿En qué objetos de mi cuarto puedo identificar la energía eléctrica?</li>
+                    <li>Si tuviera que explicarle qué es la energía a un amigo, ¿qué le diría?</li>
+                </ul>
+            </div>
+            <p class="mt-8 text-escolaris-lightblue">Tómate un momento. Cuando estés listo, avanza a la última página.</p>
+        </div>
+
+        <!-- 1️⃣2️⃣ Cierre y reconocimiento -->
+        <div id="slide-12" class="slide justify-center items-center text-center">
+            <div class="w-full max-w-md bg-gradient-to-b from-escolaris-yellow/30 to-white p-8 rounded-3xl border-4 border-escolaris-yellow shadow-2xl relative">
+                <div class="absolute -top-12 left-1/2 transform -translate-x-1/2 text-8xl">
+                    🏆
+                </div>
+                <h2 class="text-4xl font-extrabold text-escolaris-red mt-10 mb-2">¡Misión Cumplida!</h2>
+                <h3 class="text-2xl font-bold text-escolaris-blue mb-6">Maestro de la Energía</h3>
+                
+                <p class="text-lg text-gray-700 mb-6">
+                    Has completado con éxito la lección 16. Ahora eres un experto identificando los tipos de energía que mueven al mundo.
+                </p>
+                
+                <div class="bg-escolaris-lightblue py-3 px-6 rounded-full inline-flex items-center gap-2 font-bold text-escolaris-blue border border-escolaris-blue/20">
+                    <span>✔️</span> 100% Completado - Colegio Escolaris
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Lógica de Interacción -->
+    <script>
+        // --- NAVEGACIÓN ---
+        let currentSlide = 1;
+        const totalSlides = 12;
+
+        function updateNav() {
+            document.getElementById('prevBtn').style.display = currentSlide === 1 ? 'none' : 'flex';
+            document.getElementById('nextBtn').style.display = currentSlide === totalSlides ? 'none' : 'flex';
+            
+            for(let i = 1; i <= totalSlides; i++) {
+                const slide = document.getElementById(`slide-${i}`);
+                if(i === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            }
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 1) currentSlide = 1;
+            if (currentSlide > totalSlides) currentSlide = totalSlides;
+            updateNav();
+        }
+
+        // Inicializar navegación
+        updateNav();
+
+
+        // --- LÓGICA ACTIVIDAD 6 (Exploración) ---
+        const exploreData = {
+            'sun': { title: 'Energía Luminosa y Térmica', text: 'El sol nos envía luz para ver en el día y calor para mantener el planeta cálido.' },
+            'radio': { title: 'Energía Sonora y Eléctrica', text: 'La radio utiliza energía eléctrica y la transforma en energía sonora (ondas de sonido) para escuchar música.' },
+            'dog': { title: 'Energía Cinética', text: '¡El perro corriendo! Todo cuerpo en movimiento posee energía cinética.' }
+        };
+
+        function showExploration(id) {
+            const infoBox = document.getElementById('explore-info');
+            document.getElementById('exp-title').innerText = exploreData[id].title;
+            document.getElementById('exp-text').innerText = exploreData[id].text;
+            infoBox.classList.remove('hidden');
+        }
+
+
+        // --- LÓGICA ACTIVIDAD 7 (Comprensión) ---
+        function checkAct1(isCorrect, btnElement, message) {
+            // Deshabilitar botones temporalmente
+            const btns = document.querySelectorAll('#act1-options button');
+            btns.forEach(b => {
+                b.disabled = true;
+                b.classList.remove('border-escolaris-blue', 'border-escolaris-red', 'bg-red-50', 'bg-green-50');
+            });
+
+            const feedbackDiv = document.getElementById('act1-feedback');
+            const msgP = document.getElementById('act1-msg');
+            const retryBtn = document.getElementById('act1-retry');
+
+            feedbackDiv.classList.remove('hidden', 'bg-red-100', 'bg-green-100', 'text-escolaris-red', 'text-green-700');
+            retryBtn.classList.add('hidden');
+
+            if (isCorrect) {
+                btnElement.classList.add('border-green-500', 'bg-green-50');
+                feedbackDiv.classList.add('bg-green-100', 'text-green-700');
+                msgP.innerText = message;
+            } else {
+                btnElement.classList.add('border-escolaris-red', 'bg-red-50');
+                feedbackDiv.classList.add('bg-red-100', 'text-escolaris-red');
+                msgP.innerText = message;
+                retryBtn.classList.remove('hidden');
+            }
+        }
+
+        function resetAct1() {
+            const btns = document.querySelectorAll('#act1-options button');
+            btns.forEach(b => {
+                b.disabled = false;
+                b.classList.remove('border-green-500', 'border-escolaris-red', 'bg-red-50', 'bg-green-50');
+                b.classList.add('border-gray-200', 'bg-white');
+            });
+            document.getElementById('act1-feedback').classList.add('hidden');
+        }
+
+
+        // --- LÓGICA ACTIVIDAD 8 (Juego) ---
+        const gameLevels = [
+            { icon: '🔋', name: 'Una pila guardada en el cajón', answer: 'Potencial', success: '¡Correcto! Guarda energía para usarse después.' },
+            { icon: '🏃', name: 'Un niño corriendo muy rápido', answer: 'Cinética', success: '¡Excelente! Movimiento = Cinética.' },
+            { icon: '🔥', name: 'Una fogata ardiendo', answer: 'Térmica', success: '¡Muy bien! Genera calor (térmica).' },
+        ];
+        let currentGameLevel = 0;
+
+        function renderGame() {
+            if(currentGameLevel >= gameLevels.length) {
+                document.getElementById('game-image').innerText = '🌟';
+                document.getElementById('game-item-name').innerText = '¡Has clasificado todo correctamente!';
+                document.getElementById('game-options').style.display = 'none';
+                document.getElementById('game-feedback').innerText = '¡Felicidades, eres un experto!';
+                document.getElementById('game-feedback').className = "mt-6 text-xl font-bold text-center text-green-600";
+                return;
+            }
+            document.getElementById('game-image').innerText = gameLevels[currentGameLevel].icon;
+            document.getElementById('game-item-name').innerText = gameLevels[currentGameLevel].name;
+            document.getElementById('game-feedback').innerText = '';
+        }
+
+        function checkGame(selectedAnswer, btn) {
+            const correctAnswer = gameLevels[currentGameLevel].answer;
+            const feedback = document.getElementById('game-feedback');
+            
+            if(selectedAnswer === correctAnswer) {
+                feedback.innerText = gameLevels[currentGameLevel].success;
+                feedback.className = "mt-6 text-xl font-bold text-center text-green-600";
+                currentGameLevel++;
+                setTimeout(renderGame, 1500); // Pasar al siguiente después de 1.5s
+            } else {
+                feedback.innerHTML = `Ups, esa no es. ¡Intenta de nuevo! <button onclick="renderGame()" class="ml-2 text-sm underline text-escolaris-red">Reintentar</button>`;
+                feedback.className = "mt-6 text-xl font-bold text-center text-escolaris-red";
+            }
+        }
+        renderGame(); // Init game
+
+
+        // --- LÓGICA ACTIVIDAD 9 (Aplicación) ---
+        function checkAct3(isCorrect, btnElement, message) {
+            const btns = document.querySelectorAll('#act3-options button.btn-option');
+            btns.forEach(b => b.disabled = true);
+
+            const feedbackDiv = document.getElementById('act3-feedback');
+            const msgP = document.getElementById('act3-msg');
+            const retryBtn = document.getElementById('act3-retry');
+
+            feedbackDiv.classList.remove('hidden', 'bg-red-100', 'bg-green-100', 'text-escolaris-red', 'text-green-700');
+            retryBtn.classList.add('hidden');
+
+            if (isCorrect) {
+                btnElement.classList.add('border-green-500', 'bg-green-50');
+                feedbackDiv.classList.add('bg-green-100', 'text-green-700');
+                msgP.innerText = message;
+            } else {
+                btnElement.classList.add('border-escolaris-red', 'bg-red-50');
+                feedbackDiv.classList.add('bg-red-100', 'text-escolaris-red');
+                msgP.innerText = message;
+                retryBtn.classList.remove('hidden');
+            }
+        }
+
+        function resetAct3() {
+            const btns = document.querySelectorAll('#act3-options button.btn-option');
+            btns.forEach(b => {
+                b.disabled = false;
+                b.classList.remove('border-green-500', 'border-escolaris-red', 'bg-red-50', 'bg-green-50');
+                b.classList.add('border-escolaris-blue', 'bg-white');
+            });
+            document.getElementById('act3-feedback').classList.add('hidden');
+        }
+
+
+        // --- LÓGICA ACTIVIDAD 10 (Verdadero Falso) ---
+        const vfAnswers = {
+            1: { correct: false, msg: '¡Correcto! La energía NO se crea ni se destruye, solo se transforma.' },
+            2: { correct: true, msg: '¡Excelente! Es la energía relacionada con el calor.' },
+            3: { correct: false, msg: '¡Acertaste! Falso, la persona en movimiento tiene Energía Cinética.' }
+        };
+
+        function checkVF(qId, selectedValue, btn) {
+            const isCorrect = selectedValue === vfAnswers[qId].correct;
+            const msgEl = document.getElementById(`vf${qId}-msg`);
+            const containerBtns = document.getElementById(`vf${qId}-btns`).children;
+            
+            for(let b of containerBtns) b.disabled = true;
+
+            msgEl.classList.remove('hidden', 'text-green-600', 'text-escolaris-red');
+            
+            if (isCorrect) {
+                btn.classList.add('bg-green-500', 'text-white', 'border-green-500');
+                msgEl.innerText = vfAnswers[qId].msg;
+                msgEl.classList.add('text-green-600');
+            } else {
+                btn.classList.add('bg-escolaris-red', 'text-white', 'border-escolaris-red');
+                msgEl.innerText = 'Incorrecto. ¡Revisa bien la lección!';
+                msgEl.classList.add('text-escolaris-red');
+            }
+        }
+
+        function resetVF() {
+            for(let i=1; i<=3; i++) {
+                const msgEl = document.getElementById(`vf${i}-msg`);
+                msgEl.classList.add('hidden');
+                const containerBtns = document.getElementById(`vf${i}-btns`).children;
+                for(let b of containerBtns) {
+                    b.disabled = false;
+                    b.className = 'btn-option bg-white border border-gray-300 px-4 py-1 rounded text-escolaris-blue font-bold';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
